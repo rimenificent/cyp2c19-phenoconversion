@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f7f4" />
+  <meta name="description" content="A research prototype exploring CYP2C19 genotype, phenoconversion, and antidepressant exposure." />
+  <title>Phenotype — CYP2C19 Research Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Phenotype home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>phenotype<span class="brand-period">.</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#explorer"><span class="nav-icon">⌘</span> Patient explorer</a>
+        <a class="nav-link" href="#methods"><span class="nav-icon">⇄</span> Model comparison</a>
+        <a class="nav-link" href="#simulation"><span class="nav-icon">▥</span> Population simulation</a>
+        <a class="nav-link" href="#methodology"><span class="nav-icon">⌁</span> Methodology</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><strong>Research prototype</strong><small>Not for clinical use</small></div></div>
+        <div class="version">ENS 491 · CYP2C19<br>Prototype interface · v0.1</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Research workspace <span>/</span> <strong>CYP2C19</strong></div>
+        <div class="top-right"><span class="top-tag">EXPLORATORY MODEL</span><span class="avatar">PG</span></div>
+      </header>
+
+      <section class="hero" id="overview">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PHARMACOGENOMICS · DECISION SUPPORT RESEARCH</div>
+        <div class="hero-grid">
+          <div>
+            <h1>When genotype<br>is only <em>the beginning.</em></h1>
+            <p class="hero-copy">Explore how co-medications may shift CYP2C19 activity—and how an effective phenotype can differ from the phenotype predicted by genotype alone.</p>
+            <a class="primary-button" href="#explorer">Explore a patient profile <span>↗</span></a>
+          </div>
+          <div class="hero-visual" aria-label="Conceptual diagram showing genotype, modifiers, enzyme activity and exposure">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="orbit-core"><span>CYP</span><strong>2C19</strong><small>ACTIVITY</small></div>
+            <div class="orbit-node node-a"><b>01</b><span>GENOTYPE</span></div>
+            <div class="orbit-node node-b"><b>02</b><span>MODIFIERS</span></div>
+            <div class="orbit-node node-c"><b>03</b><span>EXPOSURE</span></div>
+            <div class="hero-visual-caption">A phenotype-aware view of metabolism</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept-strip">
+        <div class="concept-intro"><span class="mini-label">THE CORE IDEA</span><h2>One genotype.<br>More than one context.</h2></div>
+        <div class="concept-step"><span class="step-num">01</span><strong>Predicted phenotype</strong><p>What inherited CYP2C19 variants suggest about enzyme function.</p></div>
+        <div class="concept-arrow">→</div>
+        <div class="concept-step"><span class="step-num">02</span><strong>Medication modifiers</strong><p>Co-prescribed inhibitors or inducers may alter enzyme activity.</p></div>
+        <div class="concept-arrow">→</div>
+        <div class="concept-step"><span class="step-num">03</span><strong>Effective phenotype</strong><p>An exploratory estimate of functional activity after modifiers.</p></div>
+      </section>
+
+      <section class="section" id="explorer">
+        <div class="section-heading"><div><div class="eyebrow">INTERACTIVE WORKSPACE</div><h2>Patient profile explorer</h2><p>Build a hypothetical profile to inspect the model’s outputs.</p></div><span class="section-index">01 / 04</span></div>
+        <div class="workspace-grid">
+          <div class="panel input-panel">
+            <div class="panel-head"><div><span class="panel-kicker">INPUT PARAMETERS</span><h3>Profile configuration</h3></div><button class="text-button" id="resetBtn">Reset ↺</button></div>
+            <label class="field-label" for="diplotype">CYP2C19 diplotype <span class="info" title="Allele function mapping is a subset in this prototype.">i</span></label>
+            <select id="diplotype" class="select-control">
+              <option value="*1/*1">*1 / *1 · Normal function</option>
+              <option value="*1/*2">*1 / *2 · No function</option>
+              <option value="*2/*2">*2 / *2 · No function</option>
+              <option value="*1/*17">*1 / *17 · Increased function</option>
+              <option value="*17/*17">*17 / *17 · Increased function</option>
+              <option value="*1/*9">*1 / *9 · Decreased function</option>
+              <option value="*2/*17">*2 / *17 · Mixed function</option>
+              <option value="*2/*3">*2 / *3 · No function</option>
+            </select>
+            <div class="field-divider"></div>
+            <div class="field-label-row"><label class="field-label" for="victim">Antidepressant (victim drug)</label><span class="field-note">EXPOSURE MODEL</span></div>
+            <select id="victim" class="select-control">
+              <option value="escitalopram">Escitalopram</option><option value="sertraline">Sertraline</option>
+              <option value="amitriptyline">Amitriptyline</option><option value="clomipramine">Clomipramine</option>
+              <option value="trimipramine">Trimipramine</option><option value="venlafaxine">Venlafaxine</option>
+            </select>
+            <div class="field-divider"></div>
+            <div class="field-label-row"><span class="field-label">Concomitant medications</span><span class="field-note">MODIFIERS</span></div>
+            <p class="field-help">Select medications that may affect CYP2C19 activity.</p>
+            <div class="drug-list" id="drugList">
+              <label class="drug-option"><input type="checkbox" value="omeprazole"><span class="custom-check"></span><span class="drug-name">Omeprazole</span><span class="drug-class moderate">Moderate</span></label>
+              <label class="drug-option"><input type="checkbox" value="esomeprazole"><span class="custom-check"></span><span class="drug-name">Esomeprazole</span><span class="drug-class moderate">Moderate</span></label>
+              <label class="drug-option"><input type="checkbox" value="fluoxetine"><span class="custom-check"></span><span class="drug-name">Fluoxetine</span><span class="drug-class moderate">Moderate</span></label>
+              <label class="drug-option"><input type="checkbox" value="pantoprazole"><span class="custom-check"></span><span class="drug-name">Pantoprazole</span><span class="drug-class unclassified">Unclassified</span></label>
+              <label class="drug-option"><input type="checkbox" value="lansoprazole"><span class="custom-check"></span><span class="drug-name">Lansoprazole</span><span class="drug-class strong">Strong*</span></label>
+              <label class="drug-option"><input type="checkbox" value="fluconazole"><span class="custom-check"></span><span class="drug-name">Fluconazole</span><span class="drug-class moderate">Moderate*</span></label>
+              <label class="drug-option"><input type="checkbox" value="fluvoxamine"><span class="custom-check"></span><span class="drug-name">Fluvoxamine</span><span class="drug-class strong">Strong</span></label>
+              <label class="drug-option"><input type="checkbox" value="rifampicin"><span class="custom-check"></span><span class="drug-name">Rifampicin</span><span class="drug-class inducer">Inducer</span></label>
+              <label class="drug-option"><input type="checkbox" value="carbamazepine"><span class="custom-check"></span><span class="drug-name">Carbamazepine</span><span class="drug-class inducer">Inducer</span></label>
+              <label class="drug-option"><input type="checkbox" value="st_johns_wort"><span class="custom-check"></span><span class="drug-name">St. John’s wort</span><span class="drug-class inducer">Inducer</span></label>
+            </div>
+            <div class="selected-count"><span id="selectedCount">0 selected</span><span>Multiple modifiers are exploratory</span></div>
+            <button class="run-button" id="runBtn">Run profile analysis <span>↗</span></button>
+          </div>
+
+          <div class="results-column" id="results" aria-live="polite">
+            <div class="result-banner"><div><span class="panel-kicker">PROFILE OUTPUT</span><h3>Metabolic phenotype</h3></div><span class="live-indicator"><i></i> MODEL READY</span></div>
+            <div class="phenotype-cards">
+              <div class="phenotype-card"><span class="card-label">GENOTYPE-PREDICTED</span><div class="phenotype-value" id="genoPheno">NM</div><span class="phenotype-desc" id="genoDesc">Normal Metabolizer</span><div class="card-foot">Inherited function</div></div>
+              <div class="phenotype-transition">→</div>
+              <div class="phenotype-card effective-card"><span class="card-label">EFFECTIVE · LINEAR</span><div class="phenotype-value" id="effectivePheno">NM</div><span class="phenotype-desc" id="effectiveDesc">Normal Metabolizer</span><div class="card-foot">After selected modifiers</div></div>
+            </div>
+            <div class="metric-panel"><div class="metric-head"><div><span class="panel-kicker">CONTINUOUS ESTIMATE</span><h4>Effective activity score</h4></div><strong id="activityScore">1.00 <small>/ 1.30</small></strong></div><div class="activity-track"><div class="activity-fill" id="activityFill"></div><div class="activity-marker" style="left:76.9%"></div></div><div class="track-labels"><span>0 · PM</span><span>0.5 · IM</span><span>1.0 · NM</span><span>1.3 · UM</span></div></div>
+            <div class="metric-row"><div class="metric-panel exposure-panel"><span class="panel-kicker">RELATIVE EXPOSURE · MODEL ESTIMATE</span><div class="exposure-number" id="exposureValue">1.00<span>×</span></div><p>Compared with an uninhibited normal metabolizer at the same dose.</p><div class="comparison-line"><span>Genotype-only estimate</span><strong id="exposureBase">1.00×</strong></div></div>
+              <div class="metric-panel discordance-panel"><span class="panel-kicker">PHENOTYPE COMPARISON</span><div class="discordance-state" id="discordanceState"><span class="state-dot"></span> No shift detected</div><p id="discordanceText">The linear estimate matches the genotype-predicted category.</p><div class="comparison-line"><span>Selected modifiers</span><strong id="modifierCount">0</strong></div></div></div>
+            <div class="warning-note" id="quantWarning" hidden><span>!</span><p></p></div>
+            <div class="recommendation-panel"><div class="recommendation-heading"><div><span class="panel-kicker">GUIDELINE LOOKUP · DRAFT</span><h4>Recommendation comparison</h4></div><span class="draft-chip">VERIFY</span></div><div class="recommendation-grid"><div><span class="rec-label">GENOTYPE-ONLY</span><p id="recGeno">Standard dose</p></div><div><span class="rec-label">EFFECTIVE PHENOTYPE</span><p id="recEffective">Standard dose</p></div></div><p class="rec-footnote" id="recFootnote">Draft rule text in the source prototype; verify against the primary CPIC guideline. Adjusted-phenotype interpretation is not a CPIC-validated recommendation.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="methods">
+        <div class="section-heading"><div><div class="eyebrow">MODEL INTERPRETATION</div><h2>Three ways to model the shift</h2><p>Each method applies a different set of assumptions to the same hypothetical profile.</p></div><span class="section-index">02 / 04</span></div>
+        <div class="method-grid">
+          <article class="method-card"><div class="method-top"><span class="method-number">01</span><span class="method-tag linear-tag">CONTINUOUS</span></div><h3>Linear activity</h3><p>Reduces baseline activity using quantitative inhibition factors, then maps the resulting score to a phenotype category.</p><div class="formula">A<sub>eff</sub> = A<sub>base</sub> × (1 − I)</div><div class="method-source">Stingl et al. · 2026 preprint</div></article>
+          <article class="method-card"><div class="method-top"><span class="method-number">02</span><span class="method-tag">CATEGORICAL</span></div><h3>Bousman-style</h3><p>Applies stepwise category changes for moderate inhibitors, a strong-inhibitor rule, and inducers.</p><div class="formula">Phenotype − inhibitor steps</div><div class="method-source">Bousman 2021 · described in Scherf-Clavel 2024</div></article>
+          <article class="method-card"><div class="method-top"><span class="method-number">03</span><span class="method-tag">CATEGORICAL</span></div><h3>Hahn-style</h3><p>Uses a different categorical mapping for inhibitors and inducers; outputs can differ from the other methods.</p><div class="formula">Rule-based category mapping</div><div class="method-source">Hahn &amp; Roll 2022 · described in Scherf-Clavel 2024</div></article>
+        </div>
+        <div class="comparison-panel"><div class="comparison-title"><div><span class="panel-kicker">LIVE COMPARISON</span><h3>Same profile, different assumptions</h3></div><span class="comparison-subtitle">Updates when you run a profile</span></div><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th>MODEL</th><th>EFFECTIVE PHENOTYPE</th><th>ACTIVITY SCORE</th><th>PHENOTYPE SHIFT</th></tr></thead><tbody id="methodRows"><tr><td>Linear</td><td><span class="table-pill">NM</span></td><td>1.00</td><td>—</td></tr><tr><td>Bousman-style</td><td><span class="table-pill">NM</span></td><td>1.00</td><td>—</td></tr><tr><td>Hahn-style</td><td><span class="table-pill">NM</span></td><td>1.00</td><td>—</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="simulation">
+        <div class="section-heading"><div><div class="eyebrow">VIRTUAL COHORT</div><h2>Population simulation</h2><p>Explore how often model outputs differ across simulated profiles.</p></div><span class="section-index">03 / 04</span></div>
+        <div class="simulation-panel"><div class="simulation-controls"><div><label class="field-label" for="scenario">Scenario assumptions</label><select id="scenario" class="select-control"><option value="korean">A · Older Korean SCIT users</option><option value="norwegian">B · Norwegian-like TDM sample</option></select></div><div><label class="field-label" for="sampleSize">Virtual profiles</label><select id="sampleSize" class="select-control"><option value="2000">2,000</option><option value="10000" selected>10,000</option><option value="20000">20,000</option></select></div><button class="secondary-button" id="simulateBtn">Run simulation ↗</button></div><div class="simulation-results"><div class="simulation-stat"><span class="panel-kicker">AT LEAST ONE MODIFIER</span><strong id="onModifier">—</strong><small>Share of virtual profiles</small></div><div class="simulation-stat"><span class="panel-kicker">LINEAR PHENOTYPE SHIFT</span><strong id="linearShift">—</strong><small>Compared with genotype</small></div><div class="simulation-stat"><span class="panel-kicker">LINEAR REC. CHANGE</span><strong id="linearRec">—</strong><small>Escitalopram draft lookup</small></div></div><div class="simulation-methods" id="simulationMethods"><div><span>BOUSMAN-STYLE</span><strong>—</strong></div><div><span>HAHN-STYLE</span><strong>—</strong></div></div><p class="simulation-caveat">Simulated profiles are not patient records. Frequencies and medication prevalence are simplified assumptions from the prototype and must be checked against their cited sources. The simulation measures model sensitivity—not clinical benefit.</p></div>
+      </section>
+
+      <section class="section methodology-section" id="methodology">
+        <div class="section-heading"><div><div class="eyebrow">TRANSPARENCY &amp; SCOPE</div><h2>What this prototype can—and cannot—say</h2><p>Interpret every output in the context of its evidence and assumptions.</p></div><span class="section-index">04 / 04</span></div>
+        <div class="scope-grid"><div class="scope-card"><span class="scope-icon positive">＋</span><h3>Included in this prototype</h3><ul><li>CYP2C19 diplotype-to-phenotype mapping for a limited allele subset</li><li>Three exploratory phenoconversion approaches</li><li>Literature-derived modifier factors and categorical classes</li><li>Relative exposure estimates for selected substrates</li><li>Virtual profile simulation and draft recommendation lookup</li></ul></div><div class="scope-card"><span class="scope-icon caution">!</span><h3>Important limitations</h3><ul><li>Not clinically validated and not intended for prescribing</li><li>Some modifier estimates are uncertain, provisional, or inferred</li><li>Quantitative linear model ignores modifiers without a numeric factor</li><li>Exposure equation is simplified and substrate-specific</li><li>Adjusted-phenotype recommendations are exploratory, not CPIC-endorsed</li><li>CYP2B6 and disease-state modifiers are not modelled here</li></ul></div></div>
+        <div class="source-panel"><div><span class="panel-kicker">SOURCE BASIS</span><h3>Traceability matters.</h3><p>The current interface follows the uploaded Python scaffold. Before research conclusions are drawn, each parameter, phenotype rule, and recommendation must be checked against its primary publication or guideline.</p></div><div class="source-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10564324/" target="_blank" rel="noopener">CPIC antidepressant guideline · 2023 ↗</a><a href="https://www.pharmvar.org/gene/CYP2C19" target="_blank" rel="noopener">PharmVar · CYP2C19 ↗</a><a href="https://doi.org/10.64898/2026.06.23.26356327" target="_blank" rel="noopener">Stingl et al. · 2026 preprint ↗</a><a href="https://doi.org/10.3389/fphar.2025.1711196" target="_blank" rel="noopener">Byoun et al. · 2026 ↗</a></div></div>
+      </section>
+      <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark"><span></span><span></span><span></span></span><span>phenotype<span class="brand-period">.</span></span></a><span>ENS 491 · Research prototype · 2026</span><a href="#overview">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
